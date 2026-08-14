@@ -3,30 +3,54 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>BlocklyPluginDev</title>
+  <title>Datapack Function Editor — BlocklyPluginDev</title>
   <link rel="stylesheet" href="/assets/styles.css" />
 </head>
 <body>
   <header class="site-header">
-    <h1>BlocklyPluginDev</h1>
-    <p>A simple project website for the BlocklyPluginDev repository.</p>
+    <h1>Datapack Function Editor</h1>
+    <p>Create and export Minecraft datapack function files (.mcfunction) for a namespace and download as a datapack ZIP.</p>
   </header>
 
-  <main class="container">
-    <section>
-      <h2>About</h2>
-      <p>This repository contains development for Blockly plugin(s). This site is a lightweight landing page generated and added by a bot.</p>
-      <p>Repository: <a href="https://github.com/TABOdevMC/BlocklyPluginDev">https://github.com/TABOdevMC/BlocklyPluginDev</a></p>
-    </section>
+  <main class="container editor-app">
+    <aside class="sidebar">
+      <div class="controls">
+        <label>Namespace <input id="namespace" value="my_namespace" /></label>
+        <label>pack_format <input id="packFormat" type="number" value="15" /></label>
+      </div>
 
-    <section>
-      <h2>Usage</h2>
-      <p>Check the repository for source code, examples, and documentation.</p>
-    </section>
+      <div class="file-actions">
+        <button id="newFile">New function</button>
+        <button id="deleteFile" disabled>Delete</button>
+      </div>
 
-    <footer>
-      <p>Hosted on GitHub Pages from the <code>main</code> branch.</p>
-    </footer>
+      <ul id="fileList" class="file-list" aria-label="Function files"></ul>
+    </aside>
+
+    <section class="editor-area">
+      <div class="editor-toolbar">
+        <input id="filePath" placeholder="functions/example.mcfunction" />
+        <button id="saveFile">Save</button>
+        <button id="downloadDatapack">Download datapack ZIP</button>
+      </div>
+
+      <textarea id="codeEditor" spellcheck="false" placeholder="# Enter Minecraft commands, one per line"></textarea>
+
+      <div class="snippets">
+        <strong>Snippets:</strong>
+        <button class="snippet">/give @p minecraft:diamond</button>
+        <button class="snippet">/setblock ~ ~ ~ minecraft:stone</button>
+        <button class="snippet">/execute as @a run say Hello</button>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <p>Exported datapacks include a pack.mcmeta with the pack_format you choose. If you need the canonical number for the latest Minecraft version, update pack_format accordingly.</p>
+    <p>Repository: <a href="https://github.com/TABOdevMC/BlocklyPluginDev">TABOdevMC/BlocklyPluginDev</a></p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="/assets/app.js" type="module"></script>
 </body>
 </html>
